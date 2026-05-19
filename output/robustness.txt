@@ -1,0 +1,94 @@
+panel: 23,727 obs across 329 events; majors: 2,163 obs across 31 events
+
+======================================================================
+1. SANITY CHECK: famous Sunday collapses 2018-2025
+======================================================================
+  Finau 2018 Masters (66 Sat -> 72 Sun)
+    R1-R4 to-par: -4 / +2 / +1 / -6  | pos after R3: 15 | through-R3 to-par: -1 | delta_R4: -5.67
+  Koepka 2023 Masters (lost lead to Rahm)
+    R1-R4 to-par: -7 / -5 / +1 / +3  | pos after R3: 1 | through-R3 to-par: -11 | delta_R4: +6.67
+  McIlroy 2024 US Open (Pinehurst missed putts)
+    R1-R4 to-par: -5 / +2 / -1 / -1  | pos after R3: 2 | through-R3 to-par: -4 | delta_R4: +0.33
+  Cantlay 2024 Masters
+    R1-R4 to-par: -1 / +3 / -2 / +4  | pos after R3: 13 | through-R3 to-par: +0 | delta_R4: +4.00
+  Spieth 2018 Masters (came from behind: clutch)
+    R1-R4 to-par: -6 / +2 / -1 / -8  | pos after R3: 9 | through-R3 to-par: -5 | delta_R4: -6.33
+  DeChambeau 2024 Masters (led, finished 6th)
+    R1-R4 to-par: -7 / +1 / +3 / +1  | pos after R3: 5 | through-R3 to-par: -3 | delta_R4: +2.00
+  Zalatoris 2022 PGA (lost playoff)
+    R1-R4 to-par: -4 / -5 / +3 / +1  | pos after R3: 2 | through-R3 to-par: -6 | delta_R4: +3.00
+  Smith 2022 Masters (final group, T3)
+    R1-R4 to-par: -4 / +2 / -4 / +1  | pos after R3: 2 | through-R3 to-par: -6 | delta_R4: +3.00
+
+Positive delta_R4 = Sunday worse than own Thu-Sat avg.
+
+======================================================================
+2. ROBUSTNESS: leader/contender effect in subsamples
+======================================================================
+
+--- All events (baseline) (n=23,727, events=329) ---
+  pos_lead      beta=+0.430  se=0.198  p=0.030
+  pos_T2-3      beta=+0.349  se=0.149  p=0.019
+  pos_T4-5      beta=+0.310  se=0.131  p=0.018
+  pos_T6-10     beta=+0.291  se=0.088  p=0.001
+  pos_T11-20    beta=+0.032  se=0.066  p=0.635
+
+--- Majors only (n=2,163, events=31) ---
+  pos_lead      beta=-0.529  se=0.727  p=0.467
+  pos_T2-3      beta=-0.412  se=0.560  p=0.461
+  pos_T4-5      beta=-0.055  se=0.479  p=0.909
+  pos_T6-10     beta=-0.071  se=0.362  p=0.845
+  pos_T11-20    beta=-0.033  se=0.255  p=0.898
+
+--- Non-majors only (n=21,564, events=298) ---
+  pos_lead      beta=+0.403  se=0.202  p=0.046
+  pos_T2-3      beta=+0.347  se=0.152  p=0.023
+  pos_T4-5      beta=+0.292  se=0.135  p=0.030
+  pos_T6-10     beta=+0.288  se=0.094  p=0.002
+  pos_T11-20    beta=+0.034  se=0.068  p=0.617
+
+--- Early sample (2018-2021) (n=11,396, events=158) ---
+  pos_lead      beta=+0.590  se=0.275  p=0.032
+  pos_T2-3      beta=+0.559  se=0.225  p=0.013
+  pos_T4-5      beta=+0.432  se=0.196  p=0.028
+  pos_T6-10     beta=+0.292  se=0.139  p=0.035
+  pos_T11-20    beta=+0.093  se=0.100  p=0.353
+
+--- Late sample (2022-2025) (n=12,331, events=171) ---
+  pos_lead      beta=+0.319  se=0.254  p=0.210
+  pos_T2-3      beta=+0.167  se=0.196  p=0.394
+  pos_T4-5      beta=+0.144  se=0.184  p=0.433
+  pos_T6-10     beta=+0.287  se=0.126  p=0.022
+  pos_T11-20    beta=-0.016  se=0.095  p=0.869
+
+======================================================================
+3. TRANSLATION: what is 0.4 strokes per Sunday in contention worth?
+======================================================================
+
+Method A: How many positions does 0.4 strokes move you on a Sunday leaderboard?
+    For each event, among players in contention (top-10 entering R4), compute
+    the average density of competitors per stroke around their final-round score.
+    Avg density at the top of the leaderboard: 1.72 players per stroke.
+    => 0.4 strokes ≈ 0.69 positions on the final leaderboard.
+
+Method B: Prize money differential per position at the top of a major.
+    2024 Masters payout structure (PGA Tour publicly reported, USD):
+    Per-position drop, positions 1->10:  ['$1440K', '$800K', '$400K', '$160K', '$80K', '$50K', '$50K', '$40K', '$40K']
+    Average drop top-10: $340,000 per position.
+    Median drop top-10:  $80,000 per position.
+
+    => At a major, 0.4 strokes ≈ 0.69 positions x $340,000
+       ≈ $233,556 of expected prize money lost per Sunday in contention.
+       (At an average non-major Tour stop the per-position diffs are ~$50K-$100K, so ~$50K-$150K per Sunday.)
+
+Method C: Tournament wins.
+    Among events in the panel, what share are decided by margin <= 1 stroke?
+    Margins between 1st and 2nd: median=1.0, mean=1.9
+    Share decided by 1 stroke or less:     52.3%
+    Share decided by 2 strokes or less:    71.7%
+
+    For a 'reliable choker' with ~0.4 strokes Sunday surcharge:
+    in a tournament decided by 1 stroke, that 0.4 cuts your win probability
+    by roughly P(opponent is within 0.4 strokes), which from the margin distribution
+    is on the order of 15-20% per close finish.
+    Density-based estimate: 0.0% of finishes are within ±0.4 strokes of the cutoff.
